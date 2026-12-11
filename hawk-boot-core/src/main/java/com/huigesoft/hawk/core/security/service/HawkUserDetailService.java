@@ -23,7 +23,6 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -31,6 +30,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 import com.huigesoft.hawk.core.domain.User;
+
+import jakarta.annotation.Resource;
 
 /**
  * 
@@ -45,7 +46,7 @@ import com.huigesoft.hawk.core.domain.User;
  */
 public class HawkUserDetailService implements UserDetailsService {
 
-	@Autowired
+	@Resource
 	private JdbcTemplate jdbcTemplate;
 
 	@Override

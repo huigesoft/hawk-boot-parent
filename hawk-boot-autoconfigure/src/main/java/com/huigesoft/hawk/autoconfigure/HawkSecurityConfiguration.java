@@ -43,8 +43,6 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
-//import org.springframework.security.oauth2.server.authorization.config.annotation.web.configuration.OAuth2AuthorizationServerConfiguration;
-//import org.springframework.security.oauth2.server.authorization.config.annotation.web.configurers.OAuth2AuthorizationServerConfigurer;
 import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
@@ -70,11 +68,11 @@ import jakarta.annotation.Resource;
 /**
  * @ClassName: HawkSecurityConfiguration
  *
- * @Description: TODO(描述这个类的作用)
+ * @Description: 安全控制配置类
  *
  * @author: 王文辉
  *
- * @date: 2025年9月5日 11:39:44
+ * @date: 2026年9月5日 11:39:44
  * 
  */
 @AutoConfiguration
@@ -93,14 +91,10 @@ public class HawkSecurityConfiguration {
 	@Bean
 	@Order(1)
 	SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
-//		OAuth2AuthorizationServerConfiguration.applyDefaultSecurity(http);
 		OAuth2AuthorizationServerConfigurer authorizationServerConfigurer = new OAuth2AuthorizationServerConfigurer();
-//				OAuth2AuthorizationServerConfigurer
-//				.authorizationServer();
 		http.securityMatcher(authorizationServerConfigurer.getEndpointsMatcher()).with(authorizationServerConfigurer,
 				Customizer.withDefaults());
 		http.getConfigurer(OAuth2AuthorizationServerConfigurer.class).oidc(Customizer.withDefaults());
-
 		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable());
 		http.exceptionHandling((exceptions) -> exceptions.defaultAuthenticationEntryPointFor(
 				new LoginUrlAuthenticationEntryPoint("/login"), new MediaTypeRequestMatcher(MediaType.TEXT_HTML)))
@@ -111,7 +105,6 @@ public class HawkSecurityConfiguration {
 	@Bean
 	@Order(2)
 	SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
-
 		logger.info("[{}] Enable Resource Server Config", TITLE);
 		List<String> permitMatchers = securityProperties.getPermitMatchers();
 		permitMatchers.add("/sys/image-code");

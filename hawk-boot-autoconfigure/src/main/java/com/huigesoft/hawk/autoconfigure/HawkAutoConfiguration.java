@@ -23,7 +23,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.DependsOn;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import com.huigesoft.hawk.core.advice.HawkRequestBodyAdapter;
 import com.huigesoft.hawk.core.aspect.LogAspect;
@@ -108,9 +108,9 @@ public class HawkAutoConfiguration {
 	}
 
 	@Bean
-	@ConditionalOnMissingBean({ RestTemplate.class })
-	RestTemplate restTemplate() {
-		return new RestTemplate();
+	@ConditionalOnMissingBean({ RestClient.class })
+	RestClient restClient() {
+		return RestClient.builder().build();
 	}
 
 	@Bean

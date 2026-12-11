@@ -26,7 +26,7 @@ import com.baomidou.mybatisplus.core.assist.ISqlRunner;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
-import com.baomidou.mybatisplus.extension.toolkit.SqlRunner;
+import com.baomidou.mybatisplus.spring.toolkit.SqlRunner;
 import com.huigesoft.hawk.commons.criteria.Between;
 import com.huigesoft.hawk.commons.criteria.Criteria;
 import com.huigesoft.hawk.commons.criteria.Expression;

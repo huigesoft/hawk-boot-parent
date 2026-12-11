@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.huigesoft.hawk.commons.criteria.Criteria;
 import com.huigesoft.hawk.commons.domain.TreeNode;
 

@@ -23,7 +23,6 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.security.oauth2.core.ClientAuthenticationMethod;
@@ -34,6 +33,8 @@ import org.springframework.security.oauth2.server.authorization.settings.ClientS
 import org.springframework.security.oauth2.server.authorization.settings.TokenSettings;
 
 import com.huigesoft.hawk.core.domain.User;
+
+import jakarta.annotation.Resource;
 
 /**
  * 
@@ -48,7 +49,7 @@ import com.huigesoft.hawk.core.domain.User;
  */
 public class HawkRegisteredClientRepository implements RegisteredClientRepository {
 
-	@Autowired
+	@Resource
 	private UserDetailsService userDetailsService;
 
 	@Override

@@ -22,11 +22,11 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-dependencies</artifactId>
-		<version>4.0.6</version>
+		<version>4.2.0</version>
 	</parent>
 	<groupId>com.huigesoft.hawk</groupId>
 	<artifactId>hawk-boot-parent</artifactId>
-	<version>Horse.004</version>
+	<version>Sheep.001</version>
 	<packaging>pom</packaging>
 	<name>hawk-boot-parent</name>
 	<description>Hawk 信息化快速开发通用父类</description>
@@ -77,16 +77,22 @@
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<maven.compiler.source>${java.version}</maven.compiler.source>
 		<maven.compiler.target>${java.version}</maven.compiler.target>
-		<mybatis-plus.version>3.5.16</mybatis-plus.version>
-		<oshi.version>7.0.0</oshi.version>
-		<jgroups.version>5.5.5.Final</jgroups.version>
-		<moquette.version>0.18.0</moquette.version>
-		<questdb.version>9.3.5</questdb.version>
-		<bcpkix-jdk18on.version>1.84</bcpkix-jdk18on.version>
+		<mybatis-plus.version>3.5.19</mybatis-plus.version>
+		<velocity.version>2.5</velocity.version>
+		<oshi.version>7.8.2</oshi.version>
+		<jgroups.version>5.5.8.Final</jgroups.version>
+		<moquette.version>v0.18.1</moquette.version>
+		<questdb.version>10.2.0</questdb.version>
+		<bcpkix-jdk18on.version>1.87</bcpkix-jdk18on.version>
 		<spring-boot-aop.version>4.0.0-M2</spring-boot-aop.version>
+		<commons-text.version>1.15.0</commons-text.version>
 	</properties>
 
 	<repositories>
+		<repository>
+			<id>jitpack.io</id>
+			<url>https://jitpack.io</url>
+		</repository>
 		<repository>
 			<id>spring-snapshots</id>
 			<url>https://repo.spring.io/snapshot</url>
@@ -98,6 +104,7 @@
 			<id>spring-milestones</id>
 			<url>https://repo.spring.io/milestone</url>
 		</repository>
+
 	</repositories>
 	<pluginRepositories>
 		<pluginRepository>
@@ -348,6 +355,16 @@
 				<version>${bcpkix-jdk18on.version}</version>
 			</dependency>
 			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-text</artifactId>
+				<version>${commons-text.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.velocity</groupId>
+				<artifactId>velocity-engine-core</artifactId>
+				<version>${velocity.version}</version>
+			</dependency>
+			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-aop</artifactId>
 				<version>${spring-boot-aop.version}</version>
@@ -362,5 +379,6 @@
 		<module>hawk-boot-autoconfigure</module>
 		<module>hawk-spring-boot-starter</module>
 		<module>hawk-boot-mqtt-broker</module>
+		<module>hawk-boot-generator</module>
 	</modules>
 </project>

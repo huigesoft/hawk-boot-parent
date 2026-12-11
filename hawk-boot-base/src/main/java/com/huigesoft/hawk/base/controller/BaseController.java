@@ -64,6 +64,7 @@ public abstract class BaseController<S extends IBaseService<T>, T> {
 	@GetMapping("getById")
 	@PreAuthorize("@hk.has(this.getName() +':query')")
 	public Response<T> getById(@RequestParam Serializable id) {
+
 		try {
 			T t = baseService.getById(id);
 			return Response.of(t);
